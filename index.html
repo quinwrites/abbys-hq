@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abby’s HQ</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#08060a"><link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="A dark lilac personal life dashboard with polka dots and tiger print. Add and edit tasks, tick habits, follow streaks and back up entries. A daily planner and habit tracker.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,400&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08060a;--panel:#151019;--lilac:#c8a8f0;--text:#f4eefb;--mute:#b3a6c2;--line:#3a2d48;
+--tiger:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%23c8a8f0'/%3E%3Cpath d='M0 8q18-2 30 8Q14 14 0 16zM60 22q-22 0-36 12 20-5 36-2zM0 40q16 0 26 10Q12 46 0 48zM34 0q2 10 14 12Q40 4 42 0zM40 60q4-12 20-14-10 6-10 14z' fill='%2308060a'/%3E%3C/svg%3E");
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(#c8a8f033 3px,transparent 4px) 0 0/28px 28px;color:var(--text);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0 0 8px}
+h1{font-size:2.3rem;color:var(--lilac)}h2{font-size:1.25rem}
+a{color:var(--lilac)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.cover{border-top:14px solid transparent;border-image:var(--tiger) 14 0 0 0 round;border-radius:0}
+.mute{color:var(--mute);font-size:.9rem}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px}
+.deck>*{position:relative;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;aspect-ratio:1.2;margin-top:9px;border-radius:2px 10px 10px 10px;background:var(--p);text-decoration:none}
+.deck>*::before{content:"";position:absolute;left:0;top:-9px;width:46%;height:10px;border-radius:8px 8px 0 0;background:var(--p)}
+.deck>:nth-child(1){--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%23c8a8f0'/%3E%3Cg fill='%238b5fc7'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='34' cy='32' r='6'/%3E%3C/g%3E%3Cg fill='none' stroke='%2308060a' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 8q4-5 10-2M19 11q1 6-4 8M8 17q-3-2-2-5M28 28q4-6 11-3M42 29q2 7-4 11M33 40q-6 0-7-6'/%3E%3C/g%3E%3Cg fill='%2308060a'%3E%3Ccircle cx='36' cy='8' r='3'/%3E%3Ccircle cx='12' cy='38' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+.deck>:nth-child(2){--p:radial-gradient(#08060a 4px,transparent 5px) 0 0/16px 16px,#fff}
+.deck>:nth-child(3){--p:conic-gradient(#c8a8f0 25%,#f4eefb 0 50%,#c8a8f0 0 75%,#f4eefb 0) 0 0/20px 20px}
+.deck>:nth-child(4){--p:var(--tiger)}
+.deck>:nth-child(5){--p:radial-gradient(#fff 3px,transparent 4px) 0 0/14px 14px,#2c1c42}
+.deck>:nth-child(6){--p:repeating-linear-gradient(90deg,#c8a8f0 0 7px,#5b3a86 7px 11px)}
+.deck>:nth-child(7){--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect width='24' height='24' fill='%23f4eefb'/%3E%3Cpath d='M12 20C2 13 4 5 9 6q2 0 3 3 1-3 3-3c5-1 7 7-3 14z' fill='%238b5fc7'/%3E%3C/svg%3E")}
+.deck>:nth-child(8){--p:repeating-linear-gradient(0deg,#8b5fc788 0 8px,transparent 8px 16px),repeating-linear-gradient(90deg,#8b5fc788 0 8px,transparent 8px 16px),#fff}
+.deck>:nth-child(9){--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' fill='%23fff'/%3E%3Cpath d='M0 4q20 10 44 0v6Q22 22 0 10zM0 24q24-6 44 8v6Q24 24 0 30z' fill='%2308060a'/%3E%3C/svg%3E")}
+.deck>:nth-child(10){--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%23fff'/%3E%3Cpath d='M4 6q10-8 16 2t-6 12q-14 2-10-14zM30 28q12-6 14 6t-12 10q-10-4-2-16zM36 4q8 0 6 8t-10 2z' fill='%2308060a'/%3E%3C/svg%3E")}
+.deck>:nth-child(11){--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='28' height='28' fill='%2308060a'/%3E%3Cpath d='M14 4l3 7 7 .5-5.5 4.5 2 7-6.5-4-6.5 4 2-7L4 11.5l7-.5z' fill='%23c8a8f0'/%3E%3C/svg%3E")}
+.deck>:nth-child(12){--p:repeating-linear-gradient(45deg,#08060a 0 8px,#c8a8f0 8px 16px)}
+.deck>:nth-child(13){--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Crect width='24' height='16' fill='%23c8a8f0'/%3E%3Cpath d='M0 12L6 5l6 7 6-7 6 7' fill='none' stroke='%2308060a' stroke-width='4'/%3E%3C/svg%3E")}
+.deck>:nth-child(14){--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='%238b5fc7'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='10' r='5'/%3E%3Ccircle cx='22' cy='14' r='5'/%3E%3Ccircle cx='20' cy='21' r='5'/%3E%3Ccircle cx='12' cy='21' r='5'/%3E%3Ccircle cx='10' cy='14' r='5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='4' fill='%2308060a'/%3E%3C/svg%3E")}
+.deck>:nth-child(15){--p:linear-gradient(#fff 2px,transparent 2px) 0 0/14px 14px,linear-gradient(90deg,#fff 2px,transparent 2px) 0 0/14px 14px,#8b5fc7}
+.band{display:block;height:20px;margin:-16px -16px 12px;border-radius:17px 17px 0 0}
+.b0{background:var(--tiger)}.b1{background:radial-gradient(#fff 3px,transparent 4px) 0 0/14px 14px,#8b5fc7}.b2{background:repeating-linear-gradient(90deg,#c8a8f0 0 8px,#fff 8px 16px)}.b3{background:repeating-linear-gradient(45deg,#08060a 0 8px,#c8a8f0 8px 16px)}
+.deck>:nth-child(16){--p:radial-gradient(circle at 50% 100%,#2c1c42 8px,#c8a8f0 9px 11px,#2c1c42 12px) 0 0/22px 13px}
+:root{--flower:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23c8a8f0'%3E%3Ccircle cx='16' cy='8' r='7'/%3E%3Ccircle cx='24' cy='14' r='7'/%3E%3Ccircle cx='21' cy='23' r='7'/%3E%3Ccircle cx='11' cy='23' r='7'/%3E%3Ccircle cx='8' cy='14' r='7'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='5' fill='%238b5fc7'/%3E%3C/svg%3E");--bow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cpath d='M20 12C12 2 2 2 3 10s9 8 17 2c8-10 18-10 17-2s-9 8-17 2zM18 13L10 27l6-2 3 3zM22 13l8 14-6-2-3 3z' fill='%23a97fe0'/%3E%3Ccircle cx='20' cy='12' r='4' fill='%236b3fa0'/%3E%3C/svg%3E")}
+section{position:relative}
+section::after{content:"";position:absolute;right:8px;top:-14px;width:32px;height:32px;background:var(--flower)}
+h1::after,h2::after{content:"";display:inline-block;width:34px;height:24px;margin-left:8px;background:var(--bow) center/contain no-repeat}
+.chip{margin:0 2px 8px 0}
+body{min-height:100vh}
+header,nav{text-shadow:0 1px 6px #000}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal button{padding:8px 0;min-width:0}.cal .now{border:2px solid var(--lilac)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.grid figure{margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;min-width:0}.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}.grid i{display:block;text-align:center;font:normal 3rem/120px serif}
+.thumbs img{width:54px;height:54px;object-fit:cover;border-radius:8px}
+.me{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 8px;margin:24px 0 16px}.me figure{position:relative;margin:0;width:31%;background:#fff;padding:5px 5px 0;border-radius:4px;box-shadow:0 4px 0 #8b5fc7}.me img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.me figcaption{text-align:center;color:#8b5fc7;font-size:.75rem;text-shadow:none;padding:3px 0}.me figure::before{content:"";position:absolute;top:-14px;left:50%;margin-left:-20px;width:40px;height:28px;background:var(--bow) center/contain no-repeat}.me figure::after{content:"";position:absolute;right:-6px;bottom:-8px;width:20px;height:20px;background:var(--flower) center/contain no-repeat}
+.board{columns:2;column-gap:10px}.board figure{break-inside:avoid;margin:0 0 10px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px}.board img{width:100%;border-radius:8px}
+.me figure:only-child{width:62%}
+.deck b,.deck small{background:#fbf6ff;color:#1a1024;border:1px solid #6b3fa0;border-radius:3px;padding:2px 6px;font:500 .8rem Fraunces,Georgia,serif}
+.deck small{font-size:.65rem}
+section{--text:#1a1024;--mute:#5d4d73;--line:#cdb8e8;--bg:#fff;--lilac:#6b3fa0;background:#f4eefb;color:#1a1024;color-scheme:light}
+section button.main{color:#fff}
+.chip{display:inline-block;background:#c8a8f0;color:#1a1024;border-radius:20px;padding:6px 14px;text-decoration:none;font-weight:600}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:3px double var(--line)}
+.row span{flex:1;overflow-wrap:anywhere}.done span b{text-decoration:line-through;color:var(--mute)}
+input,select,textarea,button{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;max-width:100%}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--lilac)}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+form>*{min-width:0}form input:not([type=checkbox]),form select,form textarea{max-width:100%}
+button{cursor:pointer}button.main{background:var(--lilac);color:#08060a;font-weight:600}
+.row button{padding:4px 8px;font-size:.85rem}
+progress{width:100%;accent-color:var(--lilac)}
+nav{margin-bottom:8px}
+button{border-radius:999px;border:1.5px solid var(--lilac);padding:8px 16px;font-weight:600}
+button.main{box-shadow:0 3px 0 #4b2a78}button:active{transform:translateY(2px);box-shadow:none}
+form button.main::before{content:"♡ "}
+input,select,textarea{border-radius:16px;border:1.5px solid var(--line)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lilac)}
+::file-selector-button{border:0;border-radius:999px;padding:6px 12px;background:#c8a8f0;color:#1a1024;font-weight:600}
+input[type=checkbox]{appearance:none;width:28px;height:28px;flex:none;padding:0;border:2px solid var(--lilac);border-radius:50%;background:var(--bg);display:inline-grid;place-content:center;vertical-align:middle}
+input[type=checkbox]:checked{background:var(--lilac)}
+input[type=checkbox]:checked::after{content:"♥";color:#fff;font-size:16px}
+progress{appearance:none;height:12px;border:0;border-radius:99px;overflow:hidden;background:#cdb8e8}
+progress::-webkit-progress-bar{background:#cdb8e8}
+progress::-webkit-progress-value{border-radius:99px;background:repeating-linear-gradient(45deg,#8b5fc7 0 7px,#a97fe0 7px 14px)}
+.row{border-bottom:2px dashed var(--line)}
+.chip{box-shadow:0 3px 0 #6b3fa0;margin-bottom:10px}
+nav a{display:inline-block;background:#f4eefb;color:#1a1024;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600;text-shadow:none;box-shadow:0 3px 0 #8b5fc7}
+nav a::before{content:"🎀 "}
+summary::marker{content:"✿ "}
+section{box-shadow:0 5px 0 #8b5fc7}
+@supports (appearance:base-select){
+select,::picker(select){appearance:base-select}
+select{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);color:var(--text);border:1.5px solid var(--lilac);border-radius:999px;padding:10px 16px;min-height:46px}
+select::picker-icon{content:"🎀"}
+::picker(select){border:2px solid #c8a8f0;border-radius:22px;padding:8px;background:#f4eefb;box-shadow:0 6px 0 #8b5fc7,0 10px 30px #0008;overflow-y:auto}
+option{border-radius:999px;padding:11px 14px;margin:4px 0;min-width:180px;background:#fff;color:#1a1024;font-weight:600}
+option:nth-of-type(even){background:#cdb8e8}
+option:checked{background:#6b3fa0;color:#fff}
+option::checkmark{content:"♥"}
+}
+.me:empty{display:none}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.tiles a{background:#f4eefb;color:#1a1024;border-radius:18px;padding:12px 6px;text-align:center;text-decoration:none;font-size:.8rem;box-shadow:0 4px 0 #8b5fc7}.tiles b{display:block;font:500 1.3rem Fraunces,Georgia,serif}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;min-height:130px;padding:0 6px;border-bottom:10px solid #6b3fa0;border-radius:4px;margin-bottom:14px}
+.shelf .spine{writing-mode:vertical-rl;width:36px;height:122px;padding:8px 0;border:0;border-radius:6px 6px 2px 2px;background:#c8a8f0;color:#1a1024;font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 10px 0 #fff6,inset 0 -10px 0 #0002}
+.shelf .spine:nth-child(3n+2){height:108px;background:#8b5fc7;color:#fff}.shelf .spine:nth-child(3n){height:116px;background:#cdb8e8}
+.deck>:nth-child(16){--p:radial-gradient(circle at 50% 100%,#2c1c42 8px,#c8a8f0 9px 11px,#2c1c42 12px) 0 0/22px 13px}
+.deck>:nth-child(17){--p:conic-gradient(from 45deg,#c8a8f0 25%,#2c1c42 0 50%,#c8a8f0 0 75%,#2c1c42 0) 0 0/22px 22px}
+.deck>:nth-child(18){--p:repeating-radial-gradient(circle,#c8a8f0 0 5px,#6b3fa0 5px 10px)}
+.date{background:#c8a8f0;border-radius:12px;padding:6px;width:52px;text-align:center;font-size:.8rem;line-height:1.2}
+</style></head><body><main id="app"></main>
+<script>
+const KEY='abbyhq',$=s=>document.querySelector(s);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fresh=()=>({tasks:[],habits:['Wear lumbar belt','Morning prayer','Bible reading','Study on time','Hygiene and skincare','Practise a new skill'].map((n,i)=>({id:'h'+i,name:n,per:7,time:'',log:{}}))});
+let data=fresh(),blocked=false,warn='',edit=null,armed=null,shown=ago(0);
+try{const s=localStorage.getItem(KEY);if(s)data=JSON.parse(s)}catch(e){blocked=true;warn='Saved entries could not be read, so changes are not being saved.'}
+const groups={'Morning skincare':'day','Night skincare':'day','Daily habits':'day','Bathing and skin':'day','Dental':'day','Shaving and nails':'week','Hair':'month','Laundry':'week','Room and cleaning':'week','Monthly maintenance':'month'};
+function care(){if(!data.care){let i=0;data.care=Object.entries({'Morning':['Wash face','Make the bed','Wear clean underwear'],'Night':['Wash face before bed','Lay out tomorrow’s clothes'],'Bathing and skin':['Bath','Moisturise','Sunscreen','Deodorant'],'Dental':['Brush in the morning','Brush at night','Floss'],'Hair':['Wash and condition','Moisturise hair and scalp','Clean combs and brushes'],'Laundry':['Wash clothes','Wash towels','Fold and put away'],'Room and cleaning':['Change bedsheets','Sweep and mop','Declutter desk'],'Monthly maintenance':['Trim nails','Restock toiletries and pads','Check if toothbrush needs replacing']}).flatMap(([g,a])=>a.map(name=>({id:'c'+i++,name,group:g,log:{}})))}ext();v3()}
+function v3(){if(data.v3)return;data.v3=1;
+const move={Morning:'Morning skincare',Night:'Night skincare'},other=['Make the bed','Wear clean underwear','Lay out tomorrow’s clothes'];
+data.care=data.care.filter(x=>!['Wash face','Wash face before bed'].includes(x.name));
+data.care.forEach(x=>{if(move[x.group])x.group=other.includes(x.name)?'Daily habits':move[x.group]});
+const add=(group,names)=>names.forEach((name,i)=>data.care.push({id:group[0]+'s'+i,name,group,log:{}}));
+add('Morning skincare',['Face wash','Serum','Moisturiser','Sunscreen']);add('Night skincare',['Face wash','Cleanser','Moisturiser'])}
+function ext(){data.shelf||=[];data.books||=[];data.periods||=[];data.hair||={style:'',date:''};if(data.v2)return;data.v2=1;
+data.care=data.care.filter(x=>!['Bath','Trim nails'].includes(x.name));
+[['Sponge bath','Bathing and skin',3],['Shave','Shaving and nails'],['Cut nails','Shaving and nails'],['Clean tongue','Dental'],['Wash or refresh wig','Hair'],['Check if braids need taking down','Hair']].forEach(([name,group,per],i)=>data.care.push({id:'n'+i,name,group,per,log:{}}))}
+care();
+const per=x=>+x.per||(groups[x.group]=='day'?7:1);
+const span=x=>groups[x.group]=='month'?new Date().getDate():per(x)>1?1:(new Date().getDay()+6)%7+1;
+const done=x=>[...Array(span(x)).keys()].some(i=>x.log[ago(i)]);
+const week=x=>[0,1,2,3,4,5,6].filter(d=>x.log[ago((new Date().getDay()+6)%7-d)]).length;
+const careRow=x=>`<div class="row ${done(x)?'done':''}"><input type="checkbox" aria-label="Done" data-care="${x.id}" ${done(x)?'checked':''}><span><b>${esc(x.name)}</b><br><small class="mute">${groups[x.group]=='month'?'Monthly':streak({log:x.log,per:per(x)})}${per(x)>1&&per(x)<7?', '+week(x)+' of '+per(x)+' this week':''}${x.time?', at '+x.time:''}</small></span>${btns('care',x.id)}</div>`;
+function save(){if(blocked)return;try{localStorage.setItem(KEY,JSON.stringify(data));warn=''}catch(e){warn='This change could not be saved. Copy a backup now.'}}
+const verses=[['And ye shall seek me, and find me, when ye shall search for me with all your heart.','Jeremiah 29:13'],['Thy word is a lamp unto my feet, and a light unto my path.','Psalm 119:105'],['Trust in the Lord with all thine heart; and lean not unto thine own understanding.','Proverbs 3:5'],['Draw nigh to God, and he will draw nigh to you.','James 4:8'],['I can do all things through Christ which strengtheneth me.','Philippians 4:13']];
+const quotes=['Small steps, taken daily, become who you are.','Start on time, even if you start small.','Confidence grows each time you keep a promise to yourself.','You can begin again today.','Practice first. Polish later.'];
+function streak(h){let n=0;
+ if(h.per==7){for(let i=h.log[ago(0)]?0:1;h.log[ago(i)];i++)n++;return n+' day streak'}
+ const start=(new Date().getDay()+6)%7;
+ const count=w=>[0,1,2,3,4,5,6].filter(d=>h.log[ago(start+7*w-d)]).length;
+ if(count(0)>=h.per)n++;for(let w=1;count(w)>=h.per;w++)n++;return n+' week streak'}
+function month(h){const d=new Date().getDate();let c=0;for(let i=0;i<d;i++)if(h.log[ago(i)])c++;return Math.min(100,Math.round(c/(d*h.per/7)*100))}
+const btns=(k,id)=>`<button data-edit="${k}:${id}">Edit</button><button data-del="${k}:${id}">${armed==k+':'+id?'Tap to confirm':'Delete'}</button>`;
+const taskRow=t=>`<div class="row ${t.done?'done':''}"><input type="checkbox" aria-label="Done" data-task="${t.id}" ${t.done?'checked':''}><span><b>${esc(t.name)}</b><br><small class="mute">${esc(t.cat)}, ${t.pri} priority${t.due?', due '+t.due:''}</small></span>${btns('tasks',t.id)}</div>`;
+const habitRow=h=>`<div class="row"><input type="checkbox" aria-label="Done today" data-habit="${h.id}" ${h.log[ago(0)]?'checked':''}><span>${esc(h.name)}<br><small class="mute">${streak(h)}, ${month(h)}% this month${h.time?', at '+h.time:''}<br>Last 7 days: ${[6,5,4,3,2,1,0].map(i=>h.log[ago(i)]?'●':'○').join(' ')}</small></span>${btns('habits',h.id)}</div>`;
+const order={High:0,Medium:1,Low:2};
+const sorted=a=>[...a].sort((x,y)=>x.done-y.done||(x.due||'9999').localeCompare(y.due||'9999')||order[x.pri]-order[y.pri]);
+const opts=(a,v)=>a.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('');
+const deck='<div class="deck">'+[['Her To-Dos','tasks'],['Daily Rituals','habits'],['Soft & Clean','care'],['Book Nook','books'],['Glow Up','glow'],['Body Care','track'],['Career Era','career'],['Movie Night','movies'],['Study Era','school'],['Boss Era','work'],['With God','faith'],['Her Coins','coins'],['Dream Cart','wish'],['Her Closet','closet'],['Her Days','calendar'],['Dream Board','vision'],['My People','social'],['Keep Safe','backup']].map(([n,l])=>l?`<a href="#${l}"><b>${n}</b></a>`:`<div><b>${n}</b><small>Soon</small></div>`).join('')+'</div>';
+function garden(){const pts=[...data.habits,...data.care].reduce((t,x)=>t+Object.keys(x.log||{}).length,0),s=Math.floor(pts%40/8),y=95-[6,20,34,46,54][s],n=Math.floor(pts/40);
+ const petals=[[0,-9],[9,-3],[6,8],[-6,8],[-9,-3]].map(([a,b])=>`<circle cx="${50+a}" cy="${y+b}" r="8" fill="#a97fe0"/>`).join('');
+ return `<section><h2>My lilac garden</h2><svg viewBox="0 0 100 120" width="150" style="display:block;margin:auto" role="img" aria-label="Growing flower"><path d="M50 95V${y}" stroke="#4f8a5b" stroke-width="4"/>${s>0?`<ellipse cx="40" cy="84" rx="10" ry="5" fill="#6faa78"/><ellipse cx="60" cy="78" rx="10" ry="5" fill="#6faa78"/>`:''}${s==4?petals+`<circle cx="50" cy="${y}" r="6" fill="#ffe9a8"/>`:`<ellipse cx="50" cy="${y}" rx="${3+s*2}" ry="${4+s*3}" fill="${s<2?'#6faa78':'#a97fe0'}"/>`}<path d="M30 95h40l-6 23H36z" fill="#c8a8f0"/><path d="M50 105l-11-6v12zM50 105l11-6v12z" fill="#6b3fa0"/><circle cx="50" cy="105" r="3" fill="#fff"/></svg><p>${['A little seed','A sprout','Growing tall','A bud','In bloom'][s]}. Each habit or care tick helps it grow.</p><p class="mute">${pts%40} of 40 ticks on this flower. Flowers grown: ${n}</p></section>`}
+const sub=['subject','Course','subject'],DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const A={subjects:['Courses',[['title','Course name'],['code','Course code']]],
+classes:['Timetable',[['title','Course'],['day','Day',DN],['time','Starts','time'],['place','Venue']]],
+study:['Tasks and assignments',[['title','What to do'],sub,['topic','Topic'],['type','Type',['Study task','Assignment','Reading']],['pri','Priority',['High','Medium','Low']],['date','Date or deadline','date'],['time','Start studying at','time']]],
+exams:['Tests and exams',[['title','Test or exam'],sub,['date','Date','date'],['time','Time','time']]],
+revision:['Revision planner',[['title','Topic'],sub,['date','Revise on','date'],['status','Status',['Not started','Revised once','Confident']]]],
+agoals:['Goals',[['title','Goal'],['pct','Progress %','number']]],
+anotes:['Notes and resources',[['title','Title'],sub,['text','Notes or link','textarea']]],
+grades:['Grades',[['title','Test or assignment'],sub,['score','Score','number'],['total','Out of','number']]],
+prayers:['Prayer requests',[['title','Praying about'],['status','Status',['Praying','Answered']],['date','Date','date'],['text','Notes or how God answered','textarea']],1],
+pjournal:['Prayer journal',[['title','Title'],['date','Date','date'],['text','Your prayer','textarea']],1],
+knowing:['Knowing God',[['title','What I learned about God'],['date','Date','date'],['text','Reflection','textarea']],1],
+scriptures:['Favourite verses',[['title','Reference'],['topic','Topic',['Faith','Peace','Strength','Love','Wisdom','Hope','Other']],['text','Verse and reflection','textarea']],1],
+bnotes:['Bible study notes',[['title','Passage'],['date','Date','date'],['text','Notes','textarea']],1],
+sermons:['Sermon notes',[['title','Sermon title'],['date','Date','date'],['text','Notes and lessons','textarea']],1],
+church:['Church calendar',[['title','Service or programme'],['date','Date','date'],['time','Time','time']],1],
+duties:['Church duties',[['title','Responsibility'],['due','Due date','date'],['status','Status',['To do','Done']]],1],
+sgoals:['Spiritual goals',[['title','Goal'],['pct','Progress %','number']],1],
+events:['Events',[['title','What is it?'],['date','Date','date'],['time','Time','time'],['cat','Type',['Appointment','Birthday','Work','Church','Reminder','Personal']],['repeat','Repeats',['No','Daily','Weekly','Monthly','Yearly']]],2],
+tobuy:['To buy',[['title','Item'],['price','Estimated price (₦)','number'],['pri','Priority',['High','Medium','Low']],['status','Status',['Wanted','Bought']]],3],
+ideas:['Business ideas',[['title','Idea'],['stage','Stage',['Just an idea','Testing','Running','Paused']],['price','Start-up cost (₦)','number'],['text','Who would pay, and your first test','textarea']],4],
+projects:['Projects',[['title','Project'],['pct','Progress %','number'],['due','Due date','date'],['text','Next step','textarea']],4],
+skills:['Skills I’m building',[['title','Skill'],['pct','Progress %','number'],['text','Practice plan','textarea']],4],
+clients:['Clients',[['title','Client name'],['contact','Contact'],['status','Status',['Interested','Active','Done']],['text','Notes','textarea']],4],
+bgoals:['Business goals',[['title','Goal'],['pct','Progress %','number']],4],
+opps:['Opportunities notebook',[['title','Title'],['date','Date','date'],['text','Notes','textarea']],4],
+requests:['Update ideas',[['title','What should be added or changed?'],['text','Details','textarea']],5],
+dgoals:['2027 goals',[['title','Goal'],['cat','Area',['Personal','Academic','Financial','Spiritual','Career','Lifestyle']],['pct','Progress %','number'],['due','Aim to finish by','date'],['text','Milestones','textarea']],6],
+movies:['Movie list',[['title','Movie or series'],['status','Status',['To watch','Watching','Watched']],['text','Notes','textarea']],5],
+apps:['Applications',[['title','Role'],['company','Company'],['status','Status',['Saved','Applied','Interviewing','Offer','Rejected']],['date','Date','date'],['text','Link and notes','textarea']],9],
+companies:['Companies',[['title','Company'],['contact','Website or location'],['text','Notes','textarea']],9],
+interviews:['Interviews',[['title','Company'],['role','Role'],['cat','Type',['Phone screen','Video','In person','Final']],['date','Date','date'],['time','Time','time'],['text','Prep notes','textarea']],9],
+network:['Network',[['title','Name'],['company','Company'],['follow','Follow up on','date'],['text','How we met and notes','textarea']],9],
+documents:['Documents',[['title','CV, letter or certificate'],['contact','Link'],['text','Notes','textarea']],9],
+cgoals:['Career goals',[['title','Goal'],['pct','Progress %','number'],['due','Finish by','date']],9],
+challenges:['Challenges',[['title','Challenge'],['cat','Focus',['Confidence','Discipline','New skill']],['days','How many days','number']],7],
+intentions:['Monthly intentions',[['title','This month I intend to'],['date','Date','date'],['text','Why it matters','textarea']],7],
+reflections:['Reflections',[['title','Title'],['date','Date','date'],['text','Reflect','textarea']],7],
+gratitude:['Gratitude',[['title','I am grateful for'],['date','Date','date']],7],
+lessons:['Things I’ve learned',[['title','Lesson'],['date','Date','date'],['text','Notes','textarea']],7],
+experiences:['New experiences',[['title','Something new to try'],['status','Status',['Want to','Done']],['text','How it went','textarea']],7],
+wins:['Achievements',[['title','I did it'],['date','Date','date']],7],
+people:['People',[['title','Name'],['cat','Circle',['Family','Close friends','Classmates','Church friends','Online friends','Other']],['bday','Birthday','date'],['every','Check in every (days)','number'],['last','Last contacted','date'],['follow','Follow up on','date'],['met','How we met'],['text','Interests and things they told me','textarea']],8],
+replies:['Replies to send',[['title','Who'],['via','Where',['WhatsApp','TikTok','Instagram','Pinterest','Sharespot','Slowly','Other']],['status','Status',['To reply','Replied']],['text','About','textarea']],8],
+posts:['Content planner',[['title','Post idea'],['via','Platform'],['date','Post date','date'],['status','Status',['Planned','Drafted','Ready','Published']],['text','Caption, hashtags, photo or video idea','textarea'],['views','Views','number'],['likes','Likes','number']],8],
+moments:['Social journal',[['title','Title'],['cat','Type',['Conversation','New person','Friendship','Experience','About me','Goal this month','Monthly reflection']],['date','Date','date'],['text','What happened','textarea']],8]};
+function school0(){for(const k in A)data[k]||=[];data.bible||={book:'John',read:{}};data.closet||=[];data.outfits||=[];data.wish||=[];data.vision||=[];data.coins||=[];data.budget||={};data.pots||=[{id:'em',name:'Emergency fund',target:''}];if(!data.v5){data.v5=1;[['Give one genuine compliment a day','Confidence'],['Make your bed before checking your phone','Discipline'],['Practise a new skill for 15 minutes','New skill']].forEach(([title,cat],i)=>data.challenges.push({id:'ch'+i,title,cat,days:7,log:{}}))}if(!data.v4){data.v4=1;if(!data.habits.some(h=>h.name=='Evening prayer'))data.habits.push({id:'ep',name:'Evening prayer',per:7,time:'',log:{}})}}
+school0();
+const key=x=>(x.done?1:0)+(x.date||'')+DN.indexOf(x.day)+(x.time||''),bySoon=a=>[...a].sort((x,y)=>key(x).localeCompare(key(y)));
+function row(k,x){const info=A[k][1].slice(1).filter(([n])=>x[n]&&!['pct','score','total','text','days','bday','every','last','follow','views','likes'].includes(n)).map(([n])=>(n=='price'?'₦':'')+esc(x[n])).join(', ');
+ return `<div class="row ${x.done?'done':''}">${k=='study'?`<input type="checkbox" aria-label="Done" data-study="${x.id}" ${x.done?'checked':''}>`:''}<span><b>${esc(x.title)}</b><br><small class="mute">${info}${k=='grades'&&+x.total?', '+Math.round(x.score/x.total*100)+'%':''}</small>${/goals|projects|skills/.test(k)?`<progress max="100" value="${+x.pct||0}"></progress>`:''}${k=='challenges'?`<br><small>${Object.keys(x.log||{}).length} of ${+x.days||7} days</small><progress max="${+x.days||7}" value="${Object.keys(x.log||{}).length}"></progress><button data-chal="${x.id}">${x.log?.[ago(0)]?'Done today ✓':'Mark today'}</button>`:''}${k=='network'&&x.follow?`<br><small>Follow up ${esc(x.follow)}</small>`:''}${k=='people'?`<br><small>${x.bday?'Birthday '+esc(x.bday.slice(5))+'. ':''}${x.last?'Last talked '+esc(x.last)+'. ':''}${+x.every?'Every '+x.every+' days.':''}</small><br><button data-seen="${x.id}">Talked today</button>`:''}${k=='posts'&&(x.views||x.likes)?`<br><small>${+x.views||0} views, ${+x.likes||0} likes</small>`:''}${x.text?`<br><small>${esc(x.text)}</small>`:''}</span>${btns(k,x.id)}</div>`}
+function soon(){const t=ago(0),a=bySoon([...data.exams.filter(x=>x.date>=t),...data.study.filter(x=>!x.done&&x.type=='Assignment')].filter(x=>x.date&&x.date<=ago(-14)));
+ return a.map(x=>`<div class="row"><span><b>${esc(x.title)}</b><br><small class="mute">${esc(x.subject||'')} ${x.date<t?'Overdue':x.date==t?'Today':'In '+Math.round((Date.parse(x.date)-Date.parse(t))/864e5)+' days'}</small></span></div>`).join('')||'<p class="mute">Nothing due in the next 14 days.</p>'}
+function school(page){const t=ago(0),sec=(h,k,a,none)=>`<section><h2>${h}</h2>${bySoon(a).map(x=>row(k,x)).join('')||`<p class="mute">${none}</p>`}</section>`;
+ if(page=='school'){const g=data.grades.filter(x=>+x.total),d=new Date().toLocaleDateString('en-GB',{weekday:'long'});
+  return `<section><i class="band b2"></i><h2>🎓 Study Era</h2><p><a class="chip" href="#focus">🍅 Pomodoro</a> ${Object.entries(A).filter(([k,a])=>!a[2]).map(([k,[n]])=>`<a class="chip" href="#${k}">${n}</a>`).join(' ')}</p><p class="mute">${g.length?'Average score: '+Math.round(g.reduce((s,x)=>s+x.score/x.total,0)/g.length*100)+'%':'Add grades to see your average.'}</p></section>`+sec('Study today','study',data.study.filter(x=>!x.done&&x.date<=t),'Nothing planned. Add a task above.')+sec('Classes today','classes',data.classes.filter(x=>x.day==d),'No classes saved for today.')+`<section><h2>Deadlines</h2>${soon()}</section>`+sec('Revision this week','revision',data.revision.filter(x=>x.date>=t&&x.date<=ago(-6)),'Plan a topic to revise.')}
+ const [title,f]=A[page],v=data[page].find(x=>x.id==edit)||(A[page][2]?{date:page=='events'?sel:t}:{});
+ const input=([n,l,type])=>Array.isArray(type)?`<label>${l} <select name="${n}">${opts(type,v[n])}</select></label>`:type=='textarea'?`<textarea name="${n}" placeholder="${l}">${esc(v[n]||'')}</textarea>`:`<label>${l} <input name="${n}" type="${type=='subject'?'text':type||'text'}" ${type=='subject'?'list="subs"':''} ${n=='title'||n=='date'?'required':''} value="${esc(v[n]||'')}"></label>`;
+ return `<p><a class="chip" href="#${['school','faith','calendar','closet','work','home','vision','glow','social','career'][A[page][2]||0]}">${['Study Era','With God','Her Days','Her Closet','Boss Era','Home','Dream Board','Glow Up','My People','Career Era'][A[page][2]||0]}</a></p><section><i class="band b1"></i><h2>${title}</h2><form data-form="${page}">${f.map(input).join('')}<datalist id="subs">${data.subjects.map(s=>`<option value="${esc(s.title)}">`).join('')}</datalist><button class="main">Save</button></form>${bySoon(data[page]).map(x=>row(page,x)).join('')}</section>`}
+const BN='Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation'.split(',');
+const CH=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+function faith(){const t=ago(0),v=verses[Math.floor(Date.parse(t)/864e5)%verses.length],b=data.bible,total=CH[BN.indexOf(b.book)],read=b.read[b.book]||{},got=Object.keys(read).length,full=BN.filter((n,j)=>Object.keys(b.read[n]||{}).length==CH[j]).length,count=s=>data.prayers.filter(x=>x.status==s).length;
+ return `<section><i class="band b1"></i><h2>🕊️ With God</h2><p>“${v[0]}”<br><small class="mute">${v[1]} (KJV)</small></p><p>${Object.entries(A).filter(([k,a])=>a[2]==1).map(([k,[n]])=>`<a class="chip" href="#${k}">${n}</a>`).join(' ')}</p></section><section><h2>Today with God</h2>${data.habits.filter(h=>/pray|bible|church/i.test(h.name)).map(habitRow).join('')}</section><section><i class="band b2"></i><h2>Bible reading</h2><label>Current book <select data-book="1">${opts(BN,b.book)}</select></label><p>${got} of ${total} chapters. Tap a chapter when you finish it.</p><progress max="${total}" value="${got}"></progress><p>${Array.from({length:total},(_,c)=>`<button data-ch="${c+1}" ${read[c+1]?'class="main"':''}>${c+1}</button>`).join(' ')}</p><p class="mute">Books completed: ${full} of 66</p></section><section><h2>Prayer and church</h2><p>Praying: ${count('Praying')}. Answered: ${count('Answered')}.</p>${bySoon(data.church.filter(x=>x.date>=t)).slice(0,3).map(x=>row('church',x)).join('')||'<p class="mute">No church programmes coming up.</p>'}</section>`}
+let sel=ago(0),mo=0;
+const occurs=(e,d)=>{if(!e.date||d<e.date)return false;const r=e.cat=='Birthday'?'Yearly':e.repeat;return r=='Daily'||(r=='Weekly'&&Math.round((Date.parse(d)-Date.parse(e.date))/864e5)%7==0)||(r=='Monthly'&&d.slice(8)==e.date.slice(8))||(r=='Yearly'&&d.slice(5)==e.date.slice(5))||d==e.date};
+const evRow=(x,d)=>`<div class="row ${x.log?.[d]?'done':''}"><input type="checkbox" aria-label="Done" data-ev="${x.id}|${d}" ${x.log?.[d]?'checked':''}><span><b>${esc(x.title)}</b><br><small class="mute">${x.time?x.time+', ':''}${esc(x.cat)}</small></span>${btns('events',x.id)}</div>`;
+const on=d=>[...data.tasks.filter(x=>x.due==d).map(x=>[x.name,taskRow(x)]),...['study','exams','church','posts','interviews'].flatMap(k=>data[k].filter(x=>x.date==d).map(x=>[x.title,row(k,x)])),...data.people.filter(x=>x.bday?.slice(5)==d.slice(5)).map(x=>['Birthday: '+x.title,row('people',x)]),...data.outfits.filter(x=>x.date==d).map(x=>['Outfit: '+x.name,outfitRow(x)]),...data.events.filter(x=>occurs(x,d)).map(x=>[x.title,evRow(x,d)])];
+function cal(){const n=new Date(),first=new Date(n.getFullYear(),n.getMonth()+mo,1),y=first.getFullYear(),m=first.getMonth(),len=new Date(y,m+1,0).getDate();
+ const cells=['M','T','W','T','F','S','S'].map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat((first.getDay()+6)%7)+Array.from({length:len},(_,i)=>{const d=iso(new Date(y,m,i+1));return `<button data-day="${d}" class="${d==sel?'main':d==ago(0)?'now':''}">${i+1}${on(d).length?'•':''}</button>`}).join('');
+ const s=new Date(sel+'T12:00'),week=[0,1,2,3,4,5,6].map(i=>{const d=new Date(s);d.setDate(s.getDate()-(s.getDay()+6)%7+i);return d});
+ const nice=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+ return `<section style="background:${M[m][3]};--lilac:${M[m][2]}"><p style="font-size:1.8rem;text-align:center;margin:0">${M[m][1]}</p><h2>${M[m][0]}</h2><p><button data-mo="-1">Previous</button> <b>${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b> <button data-mo="1">Next</button></p><div class="cal">${cells}</div></section><section><h2>${nice(s)}</h2><p><a class="chip" href="#events">+ Event</a> <a class="chip" href="#tasks">+ Task</a></p>${on(sel).map(x=>x[1]).join('')||'<p class="mute">Nothing planned.</p>'}</section><section><i class="band b2"></i><h2>This week</h2>${week.map(d=>`<div class="row"><span><b>${nice(d)}</b><br><small class="mute">${on(iso(d)).map(x=>esc(x[0])).join(', ')||'Free'}</small></span></div>`).join('')}</section>`}
+let flt='All';
+const CATS={Tops:'👚',Trousers:'👖',Skirts:'🎀',Dresses:'👗',Shoes:'👠',Bags:'👜',Accessories:'💍'},OCC=['Everyday','School','Church','Outing','Work','Party','Home'];
+const pic=x=>x.photo?`<img src="${esc(x.photo)}" alt="${esc(x.name)}">`:`<i>${CATS[x.cat]||'👗'}</i>`;
+const outfitRow=x=>`<div class="row"><span><b>${esc(x.name)}</b><br><small class="mute">${esc(x.occasion)}${x.date?', '+esc(x.date):''}</small><br><span class="thumbs">${data.closet.filter(c=>(x.items||[]).includes(c.id)).map(c=>c.photo?pic(c):esc(c.name)).join(' ')}</span></span><button data-fav="outfits:${x.id}">${x.fav?'♥':'♡'}</button>${btns('outfits',x.id)}</div>`;
+function closet(page){const outfits=page=='outfits',v=data[page].find(x=>x.id==edit)||{},list=data[page].filter(x=>flt=='All'||flt==(outfits?x.occasion:x.cat)||(flt=='Favourites'&&x.fav));
+ const chips=['All','Favourites',...(outfits?OCC:Object.keys(CATS))].map(c=>`<button data-flt="${c}" class="${c==flt?'main':''}">${c}</button>`).join(' '),missing=Object.keys(CATS).filter(c=>!data.closet.some(x=>x.cat==c));
+ const top=`<p><a class="chip" href="#closet">Clothes</a> <a class="chip" href="#outfits">Outfits</a> <a class="chip" href="#tobuy">To buy</a></p><section><i class="band b1"></i><h2>${outfits?'✨ My outfits':'👗 Her Closet'}</h2><p>${chips}</p>`;
+ const name=`<input name="name" required placeholder="${outfits?'Outfit name':'Item name'}" value="${esc(v.name||'')}">`,occ=`<label>Occasion <select name="occasion">${opts(OCC,v.occasion)}</select></label>`;
+ if(outfits)return top+(list.map(outfitRow).join('')||'<p class="mute">No outfits here yet.</p>')+`</section><section><h2>${edit?'Edit outfit':'Build an outfit'}</h2><form data-form="outfits">${name}${occ}<label>Wear on <input type="date" name="date" value="${esc(v.date||'')}"></label>${data.closet.map(c=>`<label><input type="checkbox" name="items" value="${c.id}" ${(v.items||[]).includes(c.id)?'checked':''}> ${esc(c.name)} (${esc(c.cat)})</label>`).join('')||'<p class="mute">Add clothes first.</p>'}<button class="main">Save outfit</button></form></section>`;
+ return top+`<p class="mute">${data.closet.length} items. ${missing.length?'Nothing yet in: '+missing.join(', ')+'.':''}</p><div class="grid">${list.map(x=>`<figure>${pic(x)}<figcaption><b>${esc(x.name)}</b><br><small class="mute">${esc(x.cat)}, ${esc(x.occasion)}</small><br><button data-fav="closet:${x.id}">${x.fav?'♥':'♡'}</button> ${btns('closet',x.id)}</figcaption></figure>`).join('')}</div></section><section><h2>${edit?'Edit item':'Add an item'}</h2><form data-form="closet">${name}<select name="cat">${opts(Object.keys(CATS),v.cat)}</select>${occ}<label>Photo <input type="file" name="photo" accept="image/*"></label><label><input type="checkbox" name="cut" checked> Remove background</label><label>Removal strength <input type="range" name="tol" min="20" max="110" value="50"></label><button class="main">Save item</button></form></section>`}
+async function saveCloset(k,form){const fd=new FormData(form),f=Object.fromEntries(fd),old=data[k].find(x=>x.id==edit);let bad=false,miss=false;
+ if(k=='outfits')f.items=fd.getAll('items');else{const file=f.photo,cut=f.cut,tol=+f.tol;delete f.photo;delete f.cut;delete f.tol;if(file?.size)try{const b=await createImageBitmap(file),s=Math.min(1,640/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);if(cut&&!cutout(c,tol))miss=true;f.photo=c.toDataURL('image/webp',.85)}catch(e){bad=true}}
+ old?Object.assign(old,f):data[k].push({id:'i'+Date.now(),...f});edit=null;save();if(bad)warn='That picture could not be read, so the item was saved without it.';if(miss)warn='The item looked too much like the background, so the photo was kept as it is.';draw()}
+function cutout(c,tol){const g=c.getContext('2d'),w=c.width,h=c.height,img=g.getImageData(0,0,w,h),d=img.data,N=w*h;
+ if(d[3]<10)return true;
+ const col=i=>{const r=d[i*4],G=d[i*4+1],b=d[i*4+2],y=.3*r+.6*G+.1*b;return [y*.5,r-y,b-y]},dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),near=(p,m)=>m.reduce((s,q)=>Math.min(s,dist(p,q)),1e9);
+ const means=pts=>{let m=Array.from({length:8},(_,k)=>pts[Math.floor(k*pts.length/8)]);for(let t=0;t<6;t++){const s=m.map(()=>[0,0,0,0]);for(const p of pts){let k=0;for(let j=1;j<8;j++)if(dist(p,m[j])<dist(p,m[k]))k=j;p.forEach((v,n)=>s[k][n]+=v);s[k][3]++}m=s.map((a,k)=>a[3]?[a[0]/a[3],a[1]/a[3],a[2]/a[3]]:m[k])}return m};
+ const ring=[],mid=[];for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3){if(x<w*.06||x>w*.94||y<h*.05||y>h*.95)ring.push(col(y*w+x));else if(x>w*.3&&x<w*.7&&y>h*.3&&y<h*.7)mid.push(col(y*w+x))}
+ const bg=means(ring),fg=means(mid).filter(p=>near(p,bg)>14),like=new Uint8Array(N),out=new Uint8Array(N),seen=new Uint8Array(N),keep=new Uint8Array(N),q=[],parts=[];
+ for(let i=0;i<N;i++){const p=col(i);like[i]=near(p,bg)<near(p,fg)*tol/50?1:0}
+ const nb=(i,f)=>{const x=i%w;if(x)f(i-1);if(x<w-1)f(i+1);if(i>=w)f(i-w);if(i<N-w)f(i+w)},add=i=>{if(!out[i]&&like[i]){out[i]=1;q.push(i)}};
+ for(let x=0;x<w;x++){add(x);add(N-w+x)}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
+ while(q.length)nb(q.pop(),add);
+ for(let i=0;i<N;i++)if(!out[i]&&!seen[i]){seen[i]=1;const part=[i];for(let k=0;k<part.length;k++)nb(part[k],j=>{if(!out[j]&&!seen[j]){seen[j]=1;part.push(j)}});parts.push(part)}
+ const big=parts.reduce((s,p)=>Math.max(s,p.length),0);if(big<N*.03||big>N*.97)return false;
+ parts.forEach(p=>{if(p.length>big*.15)p.forEach(i=>keep[i]=1)});
+ for(let i=0;i<N;i++){let s=0;for(const o of [-w-1,-w,-w+1,-1,0,1,w-1,w,w+1])s+=keep[i+o]||0;d[i*4+3]=keep[i]?(s>7?255:Math.round(s*28)):0}
+ g.putImageData(img,0,0);return true}
+const money=n=>'₦'+(+n||0).toLocaleString('en-NG');
+function wish(){const a=data.wish,v=a.find(x=>x.id==edit)||{},sum=(l,f)=>l.reduce((s,x)=>s+(+x[f]||0),0),open=a.filter(x=>x.status!='Bought');
+ const cats=[...new Set(['Beauty','Technology','Fashion','Education','Personal care','Lifestyle',...a.map(x=>x.cat)])].filter(Boolean),list=a.filter(x=>flt=='All'||x.status==flt||x.cat==flt).sort((x,y)=>order[x.pri]-order[y.pri]);
+ const card=x=>{const p=x.status=='Bought'?100:+x.price?Math.min(100,Math.round((+x.saved||0)/x.price*100)):0;return `<figure>${x.photo?`<img src="${esc(x.photo)}" alt="${esc(x.name)}">`:'<i>🎁</i>'}<figcaption><b>${esc(x.name)}</b><br><small class="mute">${esc(x.cat)}, ${esc(x.pri)}, ${esc(x.status)}<br>${money(x.saved)} of ${money(x.price)} (${p}%)</small><progress max="100" value="${p}"></progress>${x.note?`<small>${esc(x.note)}</small><br>`:''}${/^https?:\/\//i.test(x.link)?`<a href="${esc(x.link)}" target="_blank" rel="noopener">View product</a><br>`:''}${x.status!='Bought'?`<input type="number" data-save="${x.id}" placeholder="Add savings ₦" style="width:100%">`:''}${btns('wish',x.id)}</figcaption></figure>`};
+ return `<section><i class="band b2"></i><h2>🛍️ Dream Cart</h2><p>Saved: <b>${money(sum(open,'saved'))}</b> of ${money(sum(open,'price'))}<br><small class="mute">Bought so far: ${money(sum(a.filter(x=>x.status=='Bought'),'price'))}</small></p><p>${['All','Saving','Bought',...cats].map(c=>`<button data-flt="${esc(c)}" class="${c==flt?'main':''}">${esc(c)}</button>`).join(' ')}</p><div class="grid">${list.map(card).join('')}</div>${list.length?'':'<p class="mute">Nothing here yet.</p>'}</section><section><h2>${edit?'Edit wish':'Add a wish'}</h2><form data-form="wish"><input name="name" required placeholder="Item name" value="${esc(v.name||'')}"><input type="number" min="0" name="price" placeholder="Estimated price (₦)" value="${esc(v.price||'')}"><input type="number" min="0" name="saved" placeholder="Already saved (₦)" value="${esc(v.saved||'')}"><input name="cat" list="wcats" required placeholder="Category (pick or type your own)" value="${esc(v.cat||'')}"><datalist id="wcats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist><label>Priority <select name="pri">${opts(['High','Medium','Low'],v.pri||'Medium')}</select></label><label>Status <select name="status">${opts(['Wishing','Saving','Bought'],v.status)}</select></label><input type="url" name="link" placeholder="Product link" value="${esc(v.link||'')}"><textarea name="note" placeholder="Notes">${esc(v.note||'')}</textarea><label>Picture <input type="file" name="photo" accept="image/*"></label><button class="main">Save wish</button></form></section>`}
+let cm=0;
+const SPEND=['Food','Transport','Data and airtime','School','Beauty and care','Fashion','Church and giving','Other'];
+function coins(page){const n=new Date(),first=new Date(n.getFullYear(),n.getMonth()+cm,1),key=iso(first).slice(0,7),all=data.coins,B=data.budget,sum=l=>l.reduce((s,x)=>s+(+x.amount||0),0),of=t=>x=>x.type==t;
+ const bal=id=>{const l=all.filter(x=>x.pot==id);return sum(l.filter(of('Save')))-sum(l.filter(of('Withdraw')))};
+ const top='<p><a class="chip" href="#coins">Money</a> <a class="chip" href="#pots">Savings goals</a> <a class="chip" href="#budget">Budget</a> <a class="chip" href="#wish">Dream Cart</a></p>';
+ const bar=(v,max)=>`<progress max="${max||1}" value="${Math.max(0,Math.min(v,max||1))}"></progress>`;
+ if(page=='pots'){const v=data.pots.find(x=>x.id==edit)||{};return top+`<section><i class="band b1"></i><h2>🐷 Savings goals</h2>${data.pots.map(x=>`<div class="row"><span><b>${esc(x.name)}</b><br><small class="mute">${money(bal(x.id))}${+x.target?' of '+money(x.target):''}</small>${bar(bal(x.id),+x.target)}</span>${btns('pots',x.id)}</div>`).join('')}</section><section><h2>${edit?'Edit goal':'New goal'}</h2><form data-form="pots"><input name="name" required placeholder="Saving for" value="${esc(v.name||'')}"><input type="number" min="0" name="target" placeholder="Target (₦)" value="${esc(v.target||'')}"><button class="main">Save goal</button></form></section>`}
+ if(page=='budget')return top+`<section><i class="band b2"></i><h2>🧮 Monthly budget</h2><form data-form="budget">${[...new Set([...SPEND,...all.filter(of('Expense')).map(x=>x.cat||'Other'),...Object.keys(B)])].map(c=>`<label>${esc(c)} (₦) <input type="number" min="0" name="${esc(c)}" value="${esc(B[c]||'')}"></label>`).join('')}<button class="main">Save budget</button></form></section>`;
+ const a=all.filter(x=>x.date?.startsWith(key)).sort((x,y)=>y.date.localeCompare(x.date)),inc=sum(a.filter(of('Income'))),out=a.filter(of('Expense')),spent=sum(out),saved=sum(a.filter(of('Save')))-sum(a.filter(of('Withdraw'))),plan=Object.values(B).reduce((s,x)=>s+(+x||0),0);
+ const used=c=>sum(out.filter(x=>(x.cat||'Other')==c)),cats=[...new Set([...Object.keys(B).filter(c=>+B[c]),...out.map(x=>x.cat||'Other')])],v=all.find(x=>x.id==edit)||{date:ago(0),type:'Expense'};
+ return top+`<section><i class="band b0"></i><h2>🪙 Her Coins</h2><p><button data-cm="-1">Previous</button> <b>${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b> <button data-cm="1">Next</button></p><p>Income: ${money(inc)}<br>Spent: ${money(spent)}<br>Saved: ${money(saved)}<br><b>Left: ${money(inc-spent-saved)}</b></p><p class="mute">${plan?(plan>=spent?money(plan-spent)+' of your budget remains':money(spent-plan)+' over budget'):'Set a budget to see what remains.'}</p></section><section><h2>Spending</h2>${cats.map(c=>`<p>${esc(c)}: ${money(used(c))}${+B[c]?' of '+money(B[c])+(used(c)>B[c]?' (over)':''):''}${bar(used(c),+B[c]||spent)}</p>`).join('')||'<p class="mute">No spending this month.</p>'}</section><section><h2>${edit?'Edit entry':'Add money entry'}</h2><form data-form="coins"><select name="type">${opts(['Expense','Income','Save','Withdraw'],v.type)}</select><input type="number" min="1" step="any" name="amount" required placeholder="Amount (₦)" value="${esc(v.amount||'')}"><input name="cat" list="mcats" placeholder="Category" value="${esc(v.cat||'')}"><datalist id="mcats">${[...SPEND,'Allowance','Side hustle','Gift'].map(c=>`<option value="${c}">`).join('')}</datalist><label>Savings goal (for Save or Withdraw) <select name="pot">${data.pots.map(p=>`<option value="${p.id}" ${p.id==v.pot?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><input type="date" name="date" required value="${esc(v.date)}"><input name="note" placeholder="Note" value="${esc(v.note||'')}"><button class="main">Save entry</button></form>${a.map(x=>`<div class="row"><span><b>${x.type}: ${money(x.amount)}</b><br><small class="mute">${esc(x.date)} ${esc(x.cat||'')} ${esc(x.note||'')}</small></span>${btns('coins',x.id)}</div>`).join('')}</section>`}
+function boss(){const e=data.coins.filter(x=>x.type=='Income'&&/side hustle/i.test(x.cat)),sum=l=>l.reduce((s,x)=>s+(+x.amount||0),0),month=e.filter(x=>x.date?.startsWith(ago(0).slice(0,7))),list=(h,k,a,none)=>`<section><h2>${h}</h2>${a.map(x=>row(k,x)).join('')||`<p class="mute">${none}</p>`}</section>`;
+ return `<section><i class="band b3"></i><h2>💼 Boss Era</h2><p>${Object.entries(A).filter(([k,a])=>a[2]==4).map(([k,[n]])=>`<a class="chip" href="#${k}">${n}</a>`).join(' ')}</p></section><section><h2>Earnings</h2><p>This month: <b>${money(sum(month))}</b><br>All time: ${money(sum(e))}</p><p class="mute">Record money as Income with the category “Side hustle”.</p><a class="chip" href="#coins">Record earnings</a></section><section><h2>Work tasks</h2>${sorted(data.tasks.filter(x=>x.cat=='Work'&&!x.done)).map(taskRow).join('')||'<p class="mute">Add a task and choose Work.</p>'}<p><a class="chip" href="#tasks">+ Task</a></p></section>`+list('Projects','projects',data.projects,'No projects yet.')+list('Ideas I’m testing','ideas',data.ideas.filter(x=>x.stage=='Testing'),'Mark an idea as Testing to see it here.')+`<section><h2>Test an idea cheaply</h2><p>1. Name who has the problem.<br>2. Ask five of them how they solve it now.<br>3. Offer a small version and a price.<br>4. Keep going if someone actually pays or commits.</p></section>`}
+const goals=()=>[...data.dgoals,...data.agoals,...data.sgoals,...data.bgoals],goalAvg=()=>Math.round(goals().reduce((s,x)=>s+Math.min(100,+x.pct||0),0)/(goals().length||1));
+function vision(){const v=data.vision.find(x=>x.id==edit)||{};
+ return `<section><i class="band b0"></i><h2>✨ My 2027 Dream Board</h2><div class="board">${data.vision.map(x=>`<figure>${x.photo?`<img src="${esc(x.photo)}" alt="${esc(x.name)}">`:''}<figcaption><b>${esc(x.name)}</b><br>${btns('vision',x.id)}</figcaption></figure>`).join('')}</div>${data.vision.length?'':'<p class="mute">Add your first picture or affirmation below.</p>'}</section><section><i class="band b1"></i><h2>My goals</h2><p>Overall progress: ${goalAvg()}%</p><progress max="100" value="${goalAvg()}"></progress><p><a class="chip" href="#dgoals">+ Goal</a></p>${data.dgoals.map(x=>row('dgoals',x)).join('')}${['agoals','sgoals','bgoals'].map(k=>data[k].map(x=>row(k,x)).join('')).join('')}</section><section><h2>${edit?'Edit card':'Add to my board'}</h2><form data-form="vision"><input name="name" required placeholder="Caption or affirmation" value="${esc(v.name||'')}"><label>Picture (optional) <input type="file" name="photo" accept="image/*"></label><button class="main">Save card</button></form></section>`}
+const PROMPTS=['Where did you keep a promise to yourself?','What made you feel confident lately?','What did you avoid, and what is one small first step?','What skill did you practise, and what improved?','What would the woman you are becoming do today?'];
+function glow(){const list=(h,k,a,none)=>`<section><h2>${h}</h2>${a.map(x=>row(k,x)).join('')||`<p class="mute">${none}</p>`}</section>`,m=ago(0).slice(0,7);
+ return `<section><i class="band b1"></i><h2>🌸 Glow Up</h2><p>${Object.entries(A).filter(([k,a])=>a[2]==7).map(([k,[n]])=>`<a class="chip" href="#${k}">${n}</a>`).join(' ')} <a class="chip" href="#books">Book Nook</a> <a class="chip" href="#skills">Skills</a> <a class="chip" href="#dgoals">Goals</a></p></section><section><h2>Today’s reflection</h2><p>${PROMPTS[Math.floor(Date.parse(ago(0))/864e5)%PROMPTS.length]}</p><a class="chip" href="#reflections">Write</a></section>`+list('My challenges','challenges',data.challenges,'Add a challenge.')+list('This month’s intentions','intentions',data.intentions.filter(x=>x.date?.startsWith(m)),'Set an intention for this month.')+list('Recent wins','wins',data.wins.slice(-3).reverse(),'Your achievements will show here.')}
+function nudges(){const t=ago(0),gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5),line=(a,b)=>`<div class="row"><span>${a}</span>${b||''}</div>`,seen=x=>`<button data-seen="${x.id}">Talked today</button>`,out=[];
+ for(const x of data.people){const n=esc(x.title);if(+x.every&&(!x.last||gap(x.last,t)>=+x.every))out.push(line('Check on '+n,seen(x)));if(x.follow&&x.follow<=t)out.push(line('Follow up with '+n,seen(x)));
+  if(x.bday){let next=t.slice(0,4)+x.bday.slice(4);if(next<t)next=(+t.slice(0,4)+1)+x.bday.slice(4);const d=gap(t,next);if(d<=30)out.push(line(n+'’s birthday '+(d?'in '+d+' days':'is today 🎂')))}}
+ data.replies.filter(x=>x.status!='Replied').forEach(x=>out.push(line('Reply to '+esc(x.title)+' on '+esc(x.via))));
+ data.posts.filter(x=>x.date<=t&&x.status!='Published').forEach(x=>out.push(line('Post: '+esc(x.title))));
+ return out.join('')||'<p class="mute">You’re all caught up.</p>'}
+const GUIDES=[['Making genuine friends','Show up to the same places, be curious, and suggest one small plan.','Invite a classmate to study with you.'],['Starting conversations','Comment on what you share, then ask an open question.','Try: “How did you find that class?” or “What have you been enjoying lately?”'],['Keeping friendships','Small, regular contact matters more than rare grand gestures.','Send one “this reminded me of you” message.'],['Listening well','Let them finish, then reflect back what you heard before adding your story.','Ask one follow-up question before talking about yourself.'],['Showing you care','Remember details and follow up on them.','Note one thing a friend told you and ask about it later.'],['Misunderstandings','Talk privately, say what you felt, and ask what they meant.','Draft it calmly before sending.'],['Long distance','Agree on an easy rhythm: voice notes, letters or a monthly call.','Send a voice note today.'],['Social confidence','Start small. Nerves usually ease with practice.','Greet one new person.'],['Healthy boundaries','You can say no kindly without a long explanation.','Practise: “I can’t today, but thank you for asking.”']];
+function social(){return `<section><i class="band b0"></i><h2>💞 My People</h2><p>${Object.entries(A).filter(([k,a])=>a[2]==8).map(([k,[n]])=>`<a class="chip" href="#${k}">${n}</a>`).join(' ')} <a class="chip" href="#friendship">Friendship skills</a> <a class="chip" href="#events">+ Social event</a></p></section><section><h2>Gentle reminders</h2>${nudges()}</section><section><h2>Online presence</h2><p>Pick two or three posting days you can keep, batch ideas ahead, and notice which posts people respond to.</p></section>`}
+function career(){const t=ago(0),h=new Date().getHours(),soonI=bySoon(data.interviews.filter(x=>x.date>=t)),due=data.network.filter(x=>x.follow&&x.follow<=ago(-7)),active=data.apps.filter(x=>/Applied|Interviewing|Offer/.test(x.status)).length;
+ const card=(n,b)=>`<section><details open><summary><h2 style="display:inline-block">${n}</h2></summary>${b}</details></section>`;
+ return `<section><i class="band b1"></i><h2>💼 Career Era</h2><p><b>Good ${h<12?'morning':h<17?'afternoon':'evening'}, Abby ✿</b><br><span class="mute">Your corner for job hunting and the career you’re growing.</span></p><p>${Object.entries(A).filter(([k,a])=>a[2]==9).map(([k,[n]])=>`<a class="chip" href="#${k}">${n} ${data[k].length}</a>`).join(' ')}</p><p>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}<br><i>Progress, not perfection.</i></p><a class="chip" href="#apps">+ Application</a></section><div class="tiles"><a href="#apps"><b>${active}</b>active applications</a><a href="#interviews"><b>${soonI.length}</b>interviews coming up</a><a href="#network"><b>${due.length}</b>follow-ups this week</a></div>`
+ +card('Upcoming interviews',(soonI.map(x=>`<div class="row"><b class="date">${new Date(x.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</b><span><b>${esc(x.title)}</b><br><small class="mute">${esc(x.cat)}, ${esc(x.role||'')}<br>${x.date==t?'Today':esc(x.date)} ${esc(x.time||'')}</small></span><button data-edit="interviews:${x.id}">Prep</button></div>`).join('')||'<p class="mute">No interviews booked.</p>')+'<p><a href="#interviews">All interviews →</a></p>')
+ +card('Follow-ups to send',due.map(x=>`<div class="row"><span><b>Reach out to ${esc(x.title)}</b><br><small class="mute">${esc(x.company||'')} ${esc(x.follow)}</small></span><button data-followed="${x.id}">Done</button></div>`).join('')||'<p class="mute">Nothing to send this week.</p>')
+ +card('Career goals',(data.cgoals.map(x=>row('cgoals',x)).join(''))+'<p><a class="chip" href="#cgoals">+ Goal</a></p>')}
+function view(){
+ const page=location.hash.slice(1)||'home',today=ago(0),now=new Date();
+ const back='<nav><a href="#home">Back to home</a></nav>'+(warn?`<p>${warn}</p>`:'');
+ if(page=='tasks'){const t=data.tasks.find(x=>x.id==edit)||{name:'',cat:'Personal',pri:'Medium',due:today};
+  return back+`<section class="cover"><h2>Her To-Dos</h2><form data-form="tasks"><input name="name" required placeholder="What needs doing?" value="${esc(t.name)}"><select name="cat">${opts(['Personal','Academic','Faith','Work','Self-care','Social','Money'],t.cat)}</select><select name="pri">${opts(['High','Medium','Low'],t.pri)}</select><input type="date" name="due" value="${t.due}"><button class="main">${edit?'Save task':'Add task'}</button></form>${sorted(data.tasks).map(taskRow).join('')||'<p class="mute">Add your first task above.</p>'}</section>`}
+ if(page=='habits'){const h=data.habits.find(x=>x.id==edit)||{name:'',per:7,time:''};
+  return back+`<section class="cover"><h2>Daily Rituals</h2>${data.habits.map(habitRow).join('')}<form data-form="habits"><input name="name" required placeholder="Habit name" value="${esc(h.name)}"><label>Days per week <input type="number" name="per" min="1" max="7" required value="${h.per}"></label><label>Reminder time <input type="time" name="time" value="${h.time}"></label><button class="main">${edit?'Save habit':'Add habit'}</button></form></section>`}
+ if(page=='care'){const c=data.care.find(x=>x.id==edit)||{name:'',group:'Morning skincare'};
+  return back+`<section class="cover"><i class="band b1"></i><h2>🫧 Soft & Clean</h2>${(a=>`<p class="mute">${a.filter(done).length} of ${a.length} daily tasks done today</p><progress max="${a.length||1}" value="${a.filter(done).length}"></progress>`)(data.care.filter(x=>per(x)==7))}<p><a class="chip" href="#periods">Period tracker</a> <a class="chip" href="#shelf">Product shelf</a></p></section><section><h2>My hairstyle</h2><p class="mute">${data.hair.date?esc(data.hair.style)+', day '+(Math.floor((Date.parse(today)-Date.parse(data.hair.date))/864e5)+1):'Save your current style to count the days.'}</p><form data-form="hair"><input name="style" required placeholder="Braids, wig or other style" value="${esc(data.hair.style)}"><label>Done on <input type="date" name="date" required value="${data.hair.date}"></label><button class="main">Save style</button></form></section>`+Object.keys(groups).map((g,j)=>{const a=data.care.filter(x=>x.group==g);return `<section><i class="band b${j%4}"></i><h2>${'🌅,🌙,✨,🫧,🦷,💅,🎀,🧺,🧹,🗓️'.split(',')[j]} ${g}</h2><p class="mute">${a.filter(done).length} of ${a.length} done ${groups[g]=='day'?'today':'this '+groups[g]}</p>${a.map(careRow).join('')}</section>`}).join('')+`<section><h2>${edit?'Edit activity':'Add activity'}</h2><form data-form="care"><input name="name" required placeholder="Activity name" value="${esc(c.name)}"><select name="group">${opts(Object.keys(groups),c.group)}</select><label>Times per week (optional) <input type="number" name="per" min="1" max="7" value="${c.per||''}"></label><label>Reminder time <input type="time" name="time" value="${c.time||''}"></label><button class="main">Save</button></form></section>`}
+ if(page=='periods'){const p=data.periods.find(x=>x.id==edit)||{start:'',end:''},a=[...data.periods].sort((x,y)=>y.start.localeCompare(x.start)),days=(x,y)=>Math.round((Date.parse(y)-Date.parse(x))/864e5);
+  const gaps=a.slice(1,7).map((x,i)=>days(x.start,a[i].start)),avg=Math.round(gaps.reduce((s,g)=>s+g,0)/gaps.length);
+  return back+`<section class="cover"><h2>Period tracker</h2><p>${gaps.length?'Next period around '+new Date(Date.parse(a[0].start)+avg*864e5).toISOString().slice(0,10)+' (average cycle '+avg+' days)':'Add two periods to see an estimate.'}</p><p class="mute">This is only an estimate. Do not use it to prevent pregnancy.</p><form data-form="periods"><label>Started <input type="date" name="start" required value="${p.start}"></label><label>Ended <input type="date" name="end" min="${p.start}" value="${p.end}"></label><button class="main">Save</button></form>${a.map(x=>`<div class="row"><span>${x.start}${x.end?' to '+x.end:''}</span>${btns('periods',x.id)}</div>`).join('')}</section>`}
+ if(page=='shelf'){const p=data.shelf.find(x=>x.id==edit)||{name:'',type:'Skin',status:'Have it'};
+  return back+`<section class="cover"><h2>Product shelf</h2><form data-form="shelf"><input name="name" required placeholder="Product name" value="${esc(p.name)}"><select name="type">${opts(['Skin','Hair','Dental','Body','Period','Other'],p.type)}</select><select name="status">${opts(['Have it','Running low','Finished'],p.status)}</select><button class="main">Save</button></form>${data.shelf.map(x=>`<div class="row"><span>${esc(x.name)}<br><small class="mute">${esc(x.type)}, ${esc(x.status)}</small></span>${btns('shelf',x.id)}</div>`).join('')||'<p class="mute">Add your first product above.</p>'}</section>`}
+ if(page=='books'){const b=data.books.find(x=>x.id==edit)||{title:'',author:'',total:'',page:'',status:'Reading',note:''};
+  return back+`<section><i class="band b0"></i><h2>📚 Book Nook</h2><p><a class="chip" href="#focus">🍅 Reading timer</a></p>${shelves()}<p class="mute">${data.books.filter(x=>x.status=='Finished').length} finished</p>${data.books.map(x=>{const pct=x.status=='Finished'?100:+x.total?Math.min(100,Math.round(x.page/x.total*100)):0;return `<div class="row"><span><b>${esc(x.title)}</b><br><small class="mute">${esc(x.author)} ${x.status}, ${pct}%</small><progress max="100" value="${pct}"></progress>${x.note?`<small>${esc(x.note)}</small><br>`:''}<label>Page <input type="number" min="0" data-page="${x.id}" value="${esc(x.page)}" style="width:90px"></label></span>${btns('books',x.id)}</div>`}).join('')||'<p class="mute">Add your first book below.</p>'}</section><section><i class="band b2"></i><h2>${edit?'Edit book':'Add a book'}</h2><form data-form="books"><input name="title" required placeholder="Book title" value="${esc(b.title)}"><input name="author" placeholder="Author" value="${esc(b.author)}"><input type="number" name="total" min="1" placeholder="Total pages" value="${esc(b.total)}"><input type="number" name="page" min="0" placeholder="Current page" value="${esc(b.page)}"><select name="status">${opts(['Want to read','Reading','Finished'],b.status)}</select><textarea name="note" placeholder="Thoughts and favourite lines">${esc(b.note)}</textarea><button class="main">Save book</button></form></section>`}
+ if(['coins','pots','budget'].includes(page))return back+coins(page);
+ if(page=='career')return back+career();
+ if(page=='track')return back+track();
+ if(page=='focus')return back+focusPage();
+ if(page=='remind')return back+remind();
+ if(page=='ai')return back+aiPage();
+ if(page=='look')return back+`<section><h2>🎨 Pick a theme</h2><p>${Object.keys(TH).map(n=>`<button data-look="${n}" class="${(data.look||'Lilac')==n?'main':''}">${n}</button>`).join(' ')}</p></section>`;
+ if(page=='social')return back+social();
+ if(page=='friendship')return back+`<p><a class="chip" href="#social">My People</a></p><section><i class="band b1"></i><h2>Friendship skills</h2>${GUIDES.map(([h,a,b])=>`<details class="row"><summary><b>${h}</b></summary><p>${a}</p><p><i>Try this: ${b}</i></p><p class="mute">Reflect: what felt easy, and what felt hard?</p></details>`).join('')}<a class="chip" href="#moments">Write a reflection</a></section>`;
+ if(page=='glow')return back+glow();
+ if(page=='vision')return back+vision();
+ if(page=='work')return back+boss();
+ if(page=='wish')return back+wish();
+ if(page=='closet'||page=='outfits')return back+closet(page);
+ if(page=='calendar')return back+cal();
+ if(page=='faith')return back+faith();
+ if(page=='school'||A[page])return back+school(page)+(page=='requests'?`<section><h2>Send to Claude</h2><p class="mute">Copy this and paste it into your chat with Claude.</p><textarea id="req" readonly rows="5" style="width:100%">${esc('Please update my app:\n'+data.requests.map(x=>'- '+x.title+(x.text?': '+x.text:'')).join('\n'))}</textarea><button class="main" data-copy="1">Copy</button></section>`:'');
+ if(page=='backup')return back+`<section><h2>My home photos</h2><label>Choose up to 5 <input type="file" accept="image/*" multiple data-me="1"></label></section><p><a class="chip" download="abbyhq-backup.json" href="data:application/json,${encodeURIComponent(JSON.stringify(data))}">Download backup file</a></p>`+`<section class="cover"><h2>Keep Safe</h2><p class="mute">Copy this text and keep it somewhere safe. To restore, paste a backup here and tap Restore. Restoring replaces what is in the app.</p><form data-form="backup"><textarea id="req" name="text" rows="8">${esc(JSON.stringify(data))}</textarea><button class="main">Restore</button><button type="button" data-copy="1">Copy backup</button></form></section>`;
+ const clock=now.toTimeString().slice(0,5);
+ const due=data.habits.filter(h=>h.time&&h.time<=clock&&!h.log[today]);
+ const cd=data.care.filter(x=>x.time&&x.time<=clock&&!done(x)&&!(per(x)>1&&per(x)<7&&week(x)>=per(x)));
+ const open=sorted(data.tasks.filter(t=>!t.done));
+ const pri=open.filter(t=>(t.due&&t.due<=today)||t.pri=='High');
+ const next=open.filter(t=>t.due>today).slice(0,5);
+ const ticked=data.habits.filter(h=>h.log[today]).length;
+ const avg=Math.round(data.habits.reduce((s,h)=>s+month(h),0)/(data.habits.length||1));
+ const n=Math.floor(Date.parse(today)/864e5),v=verses[n%verses.length];
+ return (warn?`<p>${warn}</p>`:'')+`<header><p class="mute">Abby’s HQ. Becoming her, one day at a time.</p><h1>Good ${now.getHours()<12?'morning':now.getHours()<17?'afternoon':'evening'}, Abby</h1><div class="me">${(data.me||[]).map(s=>`<figure><img src="${s}" alt="My photo"><figcaption>♡ ✿ ♡</figcaption></figure>`).join('')}</div><p class="mute">${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}, <span id="clock">${now.toLocaleTimeString()}</span></p></header>${tiles()}${deck}<p><a class="chip" href="#tasks">+ Task</a> <a class="chip" href="#habits">+ Habit</a> <a class="chip" href="#requests">✨ Update</a> <a class="chip" href="#look">🎨 Theme</a> <a class="chip" href="#ai">🪄 Ask Claude</a> <a class="chip" href="#remind">🔔 Phone reminders</a></p>${garden()}
+ <section><p>${quotes[n%quotes.length]}</p><p class="mute">“${v[0]}” ${v[1]} (KJV)</p></section>
+ ${due.length||cd.length||data.study.some(x=>!x.done&&x.date==today&&x.time&&x.time<=clock)?`<section><h2>Reminders now</h2>${due.map(habitRow).join('')}${cd.map(careRow).join('')}${data.study.filter(x=>!x.done&&x.date==today&&x.time&&x.time<=clock).map(x=>row('study',x)).join('')}</section>`:''}
+ <section><h2>Today’s events</h2>${data.events.filter(e=>occurs(e,today)).map(e=>evRow(e,today)).join('')||'<p class="mute">No events today. <a href="#calendar">Open calendar</a></p>'}</section><section><h2>My people</h2>${nudges()}</section><section><h2>School deadlines</h2>${soon()}</section>
+ <section><h2>Today’s priorities</h2>${pri.map(taskRow).join('')||'<p class="mute">Nothing urgent. <a href="#tasks">Add a task</a></p>'}<p class="mute">${open.length} open tasks</p></section>
+ <section><h2>Progress</h2><p>Habits today: ${ticked} of ${data.habits.length}</p><progress max="${data.habits.length||1}" value="${ticked}"></progress><p>Habits this month: ${avg}%</p><progress max="100" value="${avg}"></progress><p>2027 goals: ${goalAvg()}%</p><progress max="100" value="${goalAvg()}"></progress></section>
+ <section><h2>Coming up</h2>${next.map(taskRow).join('')||'<p class="mute">Tasks with future dates appear here.</p>'}</section>`}
+const M=[['Fresh start','🎆 📔 🌱 ✨','#35479c','#eef0fd'],['Love month','💘 🌹 🍫 💌','#a3245c','#fdedf4'],['In bloom','🌸 🦋 🌷 🐝','#8a4a9e','#f8edfb'],['Easter and renewal','🐣 ✝️ 🌦️ 🌿','#3d6b4f','#edf7ef'],['Flower garden','🌺 🌻 🍓 🎀','#a63d57','#fff0f1'],['Rainy days','☔ 🌧️ ☕ 🐸','#2f5d7c','#ebf4f9'],['Mid-year reset','🧸 📚 🕯️ 🌈','#7a4b32','#f9f1ea'],['August break','🍦 🎨 👒 🍉','#9c3f2b','#fff1ea'],['Back to learning','✏️ 🎒 🍎 📐','#7d5a0b','#fdf6e0'],['Independence month','🇳🇬 🎉 💚 🕊️','#146c43','#eaf8f0'],['Gratitude','🍂 🙏🏾 🥧 🤎','#8a4b17','#fbf0e4'],['Christmas','🎄 🎁 ⭐ ❄️','#8f1d2c','#fceeee']];
+const W={career:'💼 📄 🌟 ☕',apps:'📨 📝 ✅ 🍀',companies:'🏢 📍 🔎 ✨',interviews:'🎤 👔 🗓️ 💪',network:'🤝 💬 💌 🌸',documents:'📁 📄 📎 🎓',cgoals:'🎯 🚀 🏆 👑',track:'💧 🌸 🧘🏾‍♀️ 🎀',focus:'🍅 ⏰ 📖 ☕',movies:'🎬 🍿 🎞️ ⭐',remind:'🔔 📱 💌 ✨',social:'💞 📱 🥂 💌',people:'👭🏾 🎂 💛 🌸',replies:'💬 💌 ✉️ ✨',posts:'📸 🎬 📱 ❤️',moments:'📔 🎈 💫 🤗',friendship:'🤝 🌷 🗣️ 💗',glow:'🌸 🪞 💫 🦋',challenges:'🔥 🏅 💪 ⭐',intentions:'🌙 🕯️ 🌷 ✨',reflections:'🪞 🌊 📔 🤍',gratitude:'🙏🏾 🌻 💛 ☀️',lessons:'💡 📚 🧠 🌱',experiences:'🎡 🌍 🎨 📸',wins:'🏆 🎉 👑 🥇',vision:'✨ 🌙 🦋 🎀',dgoals:'🎯 🗺️ 🏔️ 🌟',requests:'✨ 🛠️ 💌 🎀',work:'💼 💻 📈 👑',ideas:'💡 🧠 ✨ 🌱',projects:'🛠️ 📋 🚀 🎯',skills:'🎨 🧵 📸 ⭐',clients:'🤝 📞 💌 🛍️',bgoals:'🏆 💰 📊 💎',opps:'🔍 📓 🍀 🚪',coins:'💰 🪙 📊 🌱',pots:'🐷 🏦 💎 ✨',budget:'🧮 📝 💵 🎀',wish:'🎁 💅🏾 📱 💖',closet:'👗 👠 👜 🎀',outfits:'👚 👖 🕶️ 💄',tobuy:'🛍️ 🏷️ 💝 ✨',calendar:'🗓️ ⏰ 🎀 🌷',events:'🎂 🎈 💌 🥂',faith:'🕊️ ✝️ 📖 🤍',prayers:'🙏🏾 🕯️ 💌 ✨',pjournal:'📔 🖋️ 🙏🏾 🌙',knowing:'💜 🌅 🕊️ 🌿',scriptures:'📖 🔖 🌷 ⭐',bnotes:'📜 🔎 📝 💡',sermons:'⛪ 🎤 📝 🔔',church:'⛪ 🎶 🗓️ 🌼',duties:'🤝 📋 🎼 💝',sgoals:'🌱 🎯 👑 ✨',home:'🌸 🎀 💜 ✨',tasks:'📝 ✅ 📌 ✏️',habits:'🔥 🌱 ⭐ 💪',care:'🫧 🧼 🪥 🧴',books:'📚 📖 🔖 ☕',periods:'🩸 🌙 🍫 🌷',shelf:'🧴 💄 🪞 🛍️',school:'🎓 🏫 💡 🎒',subjects:'📘 📗 📙 🧠',classes:'⏰ 🗓️ 🔔 👟',study:'💻 🖍️ 🎧 🧋',exams:'💯 🖊️ ⌛ 🍀',revision:'🔁 🧩 🗂️ 🔍',agoals:'🎯 🏆 🌟 🚀',anotes:'📒 📎 🖇️ 🗒️',grades:'🅰️ 📈 🥇 👑',backup:'☁️ 🔒 💾 🗝️'};
+function wall(){const p=location.hash.slice(1)||'home';if(p=='home'){document.body.style.background='';return}
+ const t=p=='calendar'&&M[new Date(new Date().getFullYear(),new Date().getMonth()+mo,1).getMonth()],e=(t?t[1]:W[p]||W.home).split(' '),hue=255+(Object.keys(W).indexOf(p)*23)%80;
+ const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170'><g font-size='30' opacity='.45'>${[[14,42],[100,70],[34,128],[116,155]].map(([x,y],n)=>`<text x='${x}' y='${y}' transform='rotate(${n%2?12:-12} ${x} ${y})'>${e[n]}</text>`).join('')}</g><g fill='#c8a8f0' opacity='.35'><circle cx='80' cy='20' r='3'/><circle cx='150' cy='25' r='5'/><circle cx='78' cy='105' r='4'/><circle cx='10' cy='85' r='2'/></g></svg>`;
+ document.body.style.background=`url("data:image/svg+xml,${encodeURIComponent(recolor(svg))}"),linear-gradient(165deg,${t?t[2]:`hsl(${TH[data.look]??hue} 45% 20%)`},#08060a) #08060a`}
+const cups=()=>(data.water||={})[ago(0)]||0,goal=()=>data.goal||8;
+const beltMins=d=>Math.round(((data.belt||={})[d]||0)+(d==ago(0)&&data.beltOn?(Date.now()-data.beltOn)/6e4:0));
+const hm=m=>Math.floor(m/60)+'h '+(m%60)+'m';
+const tiles=()=>`<div class="tiles"><a href="#track"><b>${cups()}/${goal()}</b>💧 water</a><a href="#track"><b>${hm(beltMins(ago(0)))}</b>🎀 belt</a><a href="#books"><b>${(data.books||[]).filter(x=>x.status=='Reading').length}</b>📖 reading</a></div>`;
+const track=()=>`<section><i class="band b1"></i><h2>💧 Water</h2><p style="font-size:1.6rem">${'💧'.repeat(Math.min(cups(),20))}${'🤍'.repeat(Math.max(0,goal()-cups()))}</p><p>${cups()} of ${goal()} glasses</p><button class="main" data-water="1">+ Glass</button> <button data-water="-1">Undo</button><p><label>Daily goal <input type="number" min="1" max="20" data-goal="1" value="${goal()}" style="width:80px"></label></p></section><section><i class="band b0"></i><h2>🎀 Lumbar belt</h2><p>Today: <b>${hm(beltMins(ago(0)))}</b></p><button class="main" data-belt="1">${data.beltOn?'Take it off':'Put it on'}</button>${[1,2,3,4,5,6].map(i=>`<div class="row"><span>${ago(i)}</span>${hm(beltMins(ago(i)))}</div>`).join('')}</section>`;
+const left=()=>{const s=Math.max(0,Math.ceil((data.pomo.end-Date.now())/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const focusPage=()=>`<section><i class="band b3"></i><h2>🍅 Pomodoro</h2><p><a class="chip" href="#school">Study Era</a></p><p id="pomo" style="font-size:4rem;text-align:center;margin:0">${data.pomo?left():'25:00'}</p><p><button class="main" data-pomo="25">Focus 25 min</button> <button data-pomo="5">Break 5</button> <button data-pomo="15">Long break</button> <button data-pomo="0">Stop</button></p><p class="mute">Focused today: ${(data.focus||={})[ago(0)]||0} minutes. Keep the app open to hear the end.</p></section>`;
+function shelves(){return [['Reading','Reading'],['To read','Want to read'],['Finished','Finished']].map(([n,s])=>`<p><b>${n}</b></p><div class="shelf">${data.books.filter(x=>x.status==s).map(x=>`<button class="spine" data-edit="books:${x.id}">${esc(x.title)}</button>`).join('')}</div>`).join('')+'<p class="mute">Tap a book to edit it or move it to another shelf.</p>'}
+function remind(){const link=(name,d,t,daily)=>{const s=d.replace(/-/g,'')+'T'+t.replace(':','')+'00';return `<div class="row"><span><b>${esc(name)}</b><br><small class="mute">${daily?'Daily':d} at ${t}</small></span><a class="chip" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(name)}&dates=${s}/${s}${daily?'&recur=RRULE:FREQ=DAILY':''}">🔔 Add</a></div>`};
+ return `<section><i class="band b2"></i><h2>🔔 Phone reminders</h2><p class="mute">Tap Add, then Save in Google Calendar, and keep its notifications on.</p>${['10:00','14:00','18:00'].map(t=>link('Drink water 💧',ago(0),t,true)).join('')}${link('Wear lumbar belt',ago(0),'08:00',true)}${data.habits.filter(x=>x.time).map(x=>link(x.name,ago(0),x.time,true)).join('')}${[...data.events,...data.interviews].filter(x=>x.time&&x.date>=ago(0)).map(x=>link(x.title,x.date,x.time)).join('')}</section>`}
+function chime(){navigator.vibrate?.([400,200,400]);try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.start();o.stop(a.currentTime+.6)}catch(e){}}
+addEventListener('click',e=>{const d=e.target.dataset;
+ if(d.followed)data.network.find(x=>x.id==d.followed).follow='';
+ else if(d.water){data.water||={};data.water[ago(0)]=Math.max(0,cups()+ +d.water)}
+ else if(d.belt){data.belt||={};if(data.beltOn){data.belt[ago(0)]=beltMins(ago(0));data.beltOn=0}else{data.beltOn=Date.now();const x=data.habits.find(x=>/lumbar/i.test(x.name));if(x)x.log[ago(0)]=1}}
+ else if(d.pomo)data.pomo=+d.pomo?{mins:+d.pomo,end:Date.now()+d.pomo*6e4}:null;
+ else return;save();draw()});
+addEventListener('change',e=>{if(e.target.dataset.goal){data.goal=Math.min(20,Math.max(1,+e.target.value||8));save();draw()}});
+setInterval(()=>{const p=data.pomo;if(!p)return;if(Date.now()>=p.end){if(p.mins==25){data.focus||={};data.focus[ago(0)]=(data.focus[ago(0)]||0)+25}data.pomo=null;save();chime();draw()}else{const el=$('#pomo');if(el)el.textContent=left()}},500);
+const CSS0=document.querySelector('style').textContent,TH={Lilac:null,Pink:325,Berry:345,Cherry:0,Peach:22,Mint:155,Ocean:205,Mocha:28};
+function turn(c,hue){const [r,g,b]=[0,2,4].map(i=>parseInt(c.substr(i,2),16)/255),hi=Math.max(r,g,b),lo=Math.min(r,g,b),l=(hi+lo)/2,s=hi>lo?(hi-lo)/(1-Math.abs(2*l-1)):0,a=s*(data.look=='Mocha'?.5:1)*Math.min(l,1-l);
+ return [0,8,4].map(n=>{const k=(n+hue/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')}).join('')}
+function recolor(s){const hue=TH[data.look];return hue==null?s:s.replace(/(#|%23)(c8a8f0|a97fe0|8b5fc7|6b3fa0|5b3a86|4b2a78|2c1c42|1a1024|151019|3a2d48|b3a6c2|cdb8e8|5d4d73|f4eefb|fbf6ff)/gi,(m,p,c)=>p+turn(c,hue))}
+let plan=null,said='',aiMsg='',busy=false;
+const aiPage=()=>`<section><h2>🪄 Ask Claude</h2><p class="mute">Say what to schedule, like “study tomorrow at 5pm” or “church every Sunday at 8am”. What you type, and your plans for the next two weeks, go to Claude.</p><form data-form="ai"><textarea name="q" rows="4" required>${esc(said)}</textarea><button class="main">${busy?'Thinking…':'Plan it'}</button></form><p>${esc(aiMsg)}</p>${plan?plan.map(x=>`<div class="row"><span><b>${esc(x.title)}</b><br><small class="mute">${esc(x.date)} ${esc(x.time||'')} ${esc(x.repeat&&x.repeat!='No'?x.repeat:'')}</small></span></div>`).join('')+'<button class="main" data-plan="1">Add these</button>':''}</section>`;
+async function ask(q){if(busy)return;busy=true;said=q;plan=null;aiMsg='';draw();
+ try{const sample=await window.claude?.use('sample');if(!sample)aiMsg='The helper only works in your Claude version of the app while you are signed in.';
+  else{const soonest=[0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i=>{const d=ago(-i);return [d,on(d).map(x=>x[0])]}).filter(x=>x[1].length);
+   const r=await sample.json(`You add items to a student's planner. Now: ${new Date().toString()}. Already planned: ${JSON.stringify(soonest)}. Reply with JSON only: {"items":[{"kind":"task or event","title":"","date":"YYYY-MM-DD","time":"HH:MM or empty","repeat":"No, Daily, Weekly, Monthly or Yearly","cat":""}],"note":"one short sentence, mentioning any clash"}. Use event for anything with a time or that repeats. Event cat: Appointment, Birthday, Work, Church, Reminder or Personal. Task cat: Personal, Academic, Faith, Work, Self-care, Social or Money. Request: ${q}`);
+   const items=(r.items||[]).filter(x=>x.title&&/^\d{4}-\d\d-\d\d$/.test(x.date));plan=items.length?items:null;aiMsg=r.note||(items.length?'':'I could not find anything to schedule.')}}
+ catch(e){aiMsg='That did not work. Wait a moment and try again.'}
+ busy=false;if(location.hash=='#ai')draw()}
+function addPlan(){plan.forEach((x,i)=>{const id='a'+Date.now()+i;if(x.kind=='event'||x.time||(x.repeat&&x.repeat!='No'))data.events.push({id,title:x.title,date:x.date,time:x.time||'',cat:x.cat||'Reminder',repeat:x.repeat||'No',log:{}});else data.tasks.push({id,name:x.title,cat:x.cat||'Personal',pri:'Medium',due:x.date,done:false})});plan=null;said='';aiMsg='Added. You can see them in Her Days.';save();draw()}
+const draw=()=>{$('style').textContent=recolor(CSS0);$('#app').innerHTML=recolor(view());wall()};
+addEventListener('hashchange',()=>{edit=armed=null;flt='All';draw();scrollTo(0,0)});
+addEventListener('change',e=>{const d=e.target.dataset;
+ if(d.task)data.tasks.find(t=>t.id==d.task).done=e.target.checked;
+ else if(d.habit){const l=data.habits.find(h=>h.id==d.habit).log;e.target.checked?l[ago(0)]=1:delete l[ago(0)]}
+ else if(d.care){const x=data.care.find(x=>x.id==d.care);if(e.target.checked)x.log[ago(0)]=1;else for(let i=0;i<span(x);i++)delete x.log[ago(i)]}
+ else if(d.page){const b=data.books.find(b=>b.id==d.page);b.page=e.target.value;if(+b.total&&+b.page>=+b.total)b.status='Finished'}
+ else if(d.study)data.study.find(x=>x.id==d.study).done=e.target.checked;
+ else if(d.book)data.bible.book=e.target.value;
+ else if(d.ev){const [id,day]=d.ev.split('|'),x=data.events.find(x=>x.id==id);x.log||={};if(e.target.checked)x.log[day]=1;else delete x.log[day]}
+ else if(d.save){const x=data.wish.find(x=>x.id==d.save);x.saved=Math.max(0,(+x.saved||0)+(+e.target.value||0));if(x.status=='Wishing')x.status='Saving'}
+ else return;save();draw()});
+addEventListener('click',e=>{const d=e.target.dataset;
+ if(d.look){data.look=d.look;save();draw()}
+ if(d.plan&&plan)addPlan();
+ if(d.seen){const x=data.people.find(x=>x.id==d.seen);x.last=ago(0);if(x.follow<=x.last)x.follow='';save();draw()}
+ if(d.chal){const x=data.challenges.find(x=>x.id==d.chal),t=ago(0);x.log||={};if(x.log[t])delete x.log[t];else x.log[t]=1;save();draw()}
+ if(d.copy){const t=$('#req');t.select();document.execCommand('copy');navigator.clipboard?.writeText(t.value).then(()=>e.target.textContent='Copied').catch(()=>{})}
+ if(d.cm){cm+=+d.cm;draw()}
+ if(d.flt){flt=d.flt;draw()}
+ if(d.fav){const [k,id]=d.fav.split(':'),x=data[k].find(x=>x.id==id);x.fav=!x.fav;save();draw()}
+ if(d.day){sel=d.day;draw()}
+ if(d.mo){mo+=+d.mo;draw()}
+ if(d.ch){const b=data.bible,r=b.read[b.book]||={};if(r[d.ch])delete r[d.ch];else{r[d.ch]=1;const h=data.habits.find(h=>h.name=='Bible reading');if(h)h.log[ago(0)]=1}save();draw()}
+ if(d.edit){const [k,id]=d.edit.split(':');edit=id;if(location.hash!='#'+k){history.replaceState(null,'','#'+k)}draw();$('form[data-form="'+k+'"]').scrollIntoView()}
+ if(d.del){const [k,id]=d.del.split(':');if(armed==d.del){data[k]=data[k].filter(x=>x.id!=id);armed=edit=null;save()}else armed=d.del;draw()}});
+addEventListener('submit',e=>{e.preventDefault();const k=e.target.dataset.form,f=Object.fromEntries(new FormData(e.target));
+ if(k=='backup'){try{const x=JSON.parse(f.text);if(!Array.isArray(x.tasks)||!Array.isArray(x.habits))throw 0;data=x;care();school0();blocked=false;save();location.hash='home'}catch(err){warn='That text is not a complete backup.';draw()}return}
+ if(k=='closet'||k=='outfits'||k=='wish'||k=='vision'){saveCloset(k,e.target);return}
+ if(k=='ai'){ask(f.q);return}
+ if(k=='budget'){data.budget=f;save();location.hash='coins';return}
+ if(k=='hair'){data.hair=f;save();draw();return}
+ if(f.per)f.per=+f.per;
+ const old=data[k].find(x=>x.id==edit);
+ old?Object.assign(old,f):data[k].push({id:'i'+Date.now(),...(k=='tasks'?{done:false}:{log:{}}),...f});
+ edit=null;save();draw()});
+setInterval(()=>{const c=$('#clock');if(c)c.textContent=new Date().toLocaleTimeString();if(shown!=ago(0)){shown=ago(0);draw()}},1000);
+draw();
+addEventListener('change',async e=>{if(!e.target.dataset.me)return;const out=[];for(const f of [...e.target.files].slice(0,5)){const b=await createImageBitmap(f),s=Math.min(1,400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);out.push(c.toDataURL('image/webp',.75))}data.me=out;save();location.hash='home'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
